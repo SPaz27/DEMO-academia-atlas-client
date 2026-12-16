@@ -1,0 +1,195 @@
+/* src/features/students/pages/StudentPortalPage/StudentPortalPage.module.css */
+
+.page {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.loadingCard {
+    padding: 2.5rem;
+    text-align: center;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    color: var(--text-secondary);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.title {
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.whatsappAction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0.375rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--status-danger-border);
+    background-color: var(--bg-surface);
+    color: var(--status-danger-text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.16s ease;
+}
+
+.whatsappAction:hover {
+    background-color: var(--bg-surface-subtle);
+}
+
+/* Metricas */
+.metricsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .metricsGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.metricCard {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.metricLabel {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.metricValue {
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+}
+
+.metricMeta {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+/* Tablas */
+.tablesGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+    .tablesGrid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+}
+
+.panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.panelTitle {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.panelCount {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.emptyText {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    padding: 1rem 0;
+}
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 0.5rem 0.625rem;
+    border-bottom: 1px solid var(--border-hairline);
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 0.625rem;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.amountCell,
+.slotCell {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.receiptLink {
+    color: var(--brand-primary);
+    font-weight: 500;
+}
+
+.receiptLink:hover {
+    text-decoration: underline;
+}
+
+.mutedText {
+    color: var(--text-muted);
+}

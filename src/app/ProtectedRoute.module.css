@@ -1,0 +1,10 @@
+/* src/app/ProtectedRoute.module.css */
+
+.loadingContainer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+}

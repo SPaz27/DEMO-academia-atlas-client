@@ -1,0 +1,115 @@
+/* src/styles/colors.css */
+
+:root {
+    /* Marca */
+    --brand-primary: #0F766E;
+    --brand-primary-hover: #0B5D57;
+    --brand-primary-active: #084843;
+    --brand-tint: rgba(15, 118, 110, 0.1);
+    --brand-tint-strong: rgba(15, 118, 110, 0.16);
+    --brand-on-primary: #F8FAFC;
+
+    /* Superficies neutras (pizarra y tiza) */
+    --bg-canvas: #F5F6F5;
+    --bg-surface: #FFFFFF;
+    --bg-surface-subtle: #EEF1F0;
+    --bg-surface-hover: #E7ECEB;
+
+    /* Texto (tres roles) */
+    --text-primary: #141A19;
+    --text-secondary: #485452;
+    --text-muted: #6C7876;
+
+    /* Bordes */
+    --border-hairline: rgba(20, 26, 25, 0.09);
+    --border-strong: rgba(20, 26, 25, 0.18);
+
+    /* Estados semanticos */
+    --status-success-bg: rgba(15, 118, 110, 0.11);
+    --status-success-text: #0C5E58;
+    --status-success-border: rgba(15, 118, 110, 0.25);
+    --status-success-dot: #0F766E;
+
+    --status-warning-bg: rgba(180, 83, 9, 0.1);
+    --status-warning-text: #92400E;
+    --status-warning-border: rgba(180, 83, 9, 0.26);
+    --status-warning-dot: #B45309;
+
+    --status-danger-bg: rgba(185, 28, 28, 0.09);
+    --status-danger-text: #991B1B;
+    --status-danger-border: rgba(185, 28, 28, 0.25);
+    --status-danger-dot: #B91C1C;
+
+    --status-neutral-bg: rgba(72, 84, 82, 0.1);
+    --status-neutral-text: #3E4947;
+    --status-neutral-border: rgba(72, 84, 82, 0.2);
+    --status-neutral-dot: #6C7876;
+
+    /* Botones y foco */
+    --btn-secondary-bg: #FFFFFF;
+    --btn-secondary-hover: #EEF1F0;
+    --btn-secondary-text: #141A19;
+    --focus-ring: rgba(15, 118, 110, 0.35);
+
+    /* Sombras discretas */
+    --shadow-sm: 0 1px 2px rgba(20, 26, 25, 0.05);
+    --shadow-md: 0 6px 20px rgba(20, 26, 25, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Marca */
+        --brand-primary: #14968C;
+        --brand-primary-hover: #18ADA1;
+        --brand-primary-active: #0F766E;
+        --brand-tint: rgba(20, 150, 140, 0.16);
+        --brand-tint-strong: rgba(20, 150, 140, 0.24);
+        --brand-on-primary: #071917;
+
+        /* Superficies neutras */
+        --bg-canvas: #111515;
+        --bg-surface: #171D1C;
+        --bg-surface-subtle: #1E2625;
+        --bg-surface-hover: #252E2D;
+
+        /* Texto */
+        --text-primary: #EDF2F1;
+        --text-secondary: #A9B6B4;
+        --text-muted: #7C8A88;
+
+        /* Bordes */
+        --border-hairline: rgba(237, 242, 241, 0.09);
+        --border-strong: rgba(237, 242, 241, 0.18);
+
+        /* Estados semanticos */
+        --status-success-bg: rgba(20, 150, 140, 0.16);
+        --status-success-text: #74DED5;
+        --status-success-border: rgba(20, 150, 140, 0.34);
+        --status-success-dot: #2CC5B8;
+
+        --status-warning-bg: rgba(217, 119, 6, 0.16);
+        --status-warning-text: #FCD34D;
+        --status-warning-border: rgba(217, 119, 6, 0.34);
+        --status-warning-dot: #F59E0B;
+
+        --status-danger-bg: rgba(220, 38, 38, 0.16);
+        --status-danger-text: #FCA5A5;
+        --status-danger-border: rgba(220, 38, 38, 0.34);
+        --status-danger-dot: #EF4444;
+
+        --status-neutral-bg: rgba(169, 182, 180, 0.12);
+        --status-neutral-text: #C4D0CE;
+        --status-neutral-border: rgba(169, 182, 180, 0.24);
+        --status-neutral-dot: #8D9C9A;
+
+        /* Botones y foco */
+        --btn-secondary-bg: #1E2625;
+        --btn-secondary-hover: #273130;
+        --btn-secondary-text: #EDF2F1;
+        --focus-ring: rgba(20, 150, 140, 0.45);
+
+        /* Sombras (en oscuro domina el borde) */
+        --shadow-sm: none;
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+}

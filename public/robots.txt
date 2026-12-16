@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /mi-cuenta
+Disallow: /recepcion
+Disallow: /panel
+
+Sitemap: INGRESAR MANUALMENTE/sitemap.xml
