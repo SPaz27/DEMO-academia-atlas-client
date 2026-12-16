@@ -32,6 +32,12 @@ body {
 
 main {
     flex: 1;
+    min-width: 0;
+}
+
+img,
+svg {
+    max-width: 100%;
 }
 
 a {
@@ -45,6 +51,7 @@ select,
 textarea {
     font: inherit;
     color: inherit;
+    max-width: 100%;
 }
 
 button {

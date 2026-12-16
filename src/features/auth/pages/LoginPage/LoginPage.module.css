@@ -4,12 +4,12 @@
     max-width: 1100px;
     width: 100%;
     margin: 0 auto;
-    padding: 3rem 1.5rem 2rem;
+    padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 2rem;
 }
 
 .shell {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-items: start;
 }
@@ -26,11 +26,12 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
     border-radius: 14px;
-    padding: 1.75rem;
+    padding: clamp(1.125rem, 3vw, 1.75rem);
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    min-width: 0;
 }
 
 .header {
@@ -108,10 +109,11 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
     border-radius: 14px;
-    padding: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    min-width: 0;
 }
 
 .referenceTitle {
@@ -125,7 +127,10 @@
 }
 
 .tableWrap {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .table {
