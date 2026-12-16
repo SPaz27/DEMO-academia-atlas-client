@@ -20,8 +20,7 @@ import {
 import styles from './ReceptionAttendancePage.module.css';
 
 export function ReceptionAttendancePage() {
-    const todayDate = getTodayIsoDate();
-
+    const [selectedDate, setSelectedDate] = useState(getTodayIsoDate);
     const [students, setStudents] = useState([]);
     const [selectedStudentId, setSelectedStudentId] = useState('');
     const [selectedSlot, setSelectedSlot] = useState(SESSION_SLOTS[1]);
@@ -33,14 +32,14 @@ export function ReceptionAttendancePage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [feedback, setFeedback] = useState(null);
 
-    const loadBoard = useCallback(async (slot) => {
+    const loadBoard = useCallback(async (slot, date) => {
         const [capacityData, attendanceData] = await Promise.all([
-            fetchCapacityStatus({ session_slot: slot, date: todayDate }),
-            fetchAttendances({ date: todayDate })
+            fetchCapacityStatus({ session_slot: slot, date }),
+            fetchAttendances({ date })
         ]);
         setCapacityList(capacityData);
         setAttendances(attendanceData);
-    }, [todayDate]);
+    }, []);
 
     useEffect(() => {
         let isCancelled = false;
@@ -49,10 +48,11 @@ export function ReceptionAttendancePage() {
             setIsLoading(true);
             setLoadError('');
             try {
+                const today = getTodayIsoDate();
                 const [studentsData, capacityData, attendanceData] = await Promise.all([
                     fetchStudents(),
-                    fetchCapacityStatus({ session_slot: SESSION_SLOTS[1], date: todayDate }),
-                    fetchAttendances({ date: todayDate })
+                    fetchCapacityStatus({ session_slot: SESSION_SLOTS[1], date: today }),
+                    fetchAttendances({ date: today })
                 ]);
                 if (!isCancelled) {
                     setStudents(studentsData);
@@ -78,7 +78,7 @@ export function ReceptionAttendancePage() {
         return () => {
             isCancelled = true;
         };
-    }, [todayDate]);
+    }, []);
 
     const handleSlotChange = async (nextSlot) => {
         setSelectedSlot(nextSlot);
@@ -86,11 +86,21 @@ export function ReceptionAttendancePage() {
         try {
             const capacityData = await fetchCapacityStatus({
                 session_slot: nextSlot,
-                date: todayDate
+                date: selectedDate
             });
             setCapacityList(capacityData);
         } catch (err) {
             setLoadError(err.message || 'No se pudo actualizar el aforo del turno.');
+        }
+    };
+
+    const handleDateChange = async (nextDate) => {
+        setSelectedDate(nextDate);
+        setLoadError('');
+        try {
+            await loadBoard(selectedSlot, nextDate);
+        } catch (err) {
+            setLoadError(err.message || 'No se pudo cargar el aforo para la fecha seleccionada.');
         }
     };
 
@@ -128,7 +138,7 @@ export function ReceptionAttendancePage() {
                 message: `${result.message || 'Asistencia registrada correctamente.'}${capacitySummary}`
             });
 
-            await loadBoard(selectedSlot);
+            await loadBoard(selectedSlot, selectedDate);
         } catch (err) {
             if (err.status === 403) {
                 setFeedback({
@@ -163,8 +173,20 @@ export function ReceptionAttendancePage() {
                 <div>
                     <h1 className={styles.title}>Control de asistencias y aforo</h1>
                     <p className={styles.subtitle}>
-                        Registro de ingresos por turno con validación automática de morosidad y cupo máximo · {todayDate}
+                        Registro de ingresos por turno con validación automática de morosidad y cupo máximo
                     </p>
+                </div>
+                <div className={styles.dateControl}>
+                    <label htmlFor="attendance-date" className={styles.dateLabel}>
+                        Fecha consultada
+                    </label>
+                    <input
+                        id="attendance-date"
+                        type="date"
+                        value={selectedDate}
+                        onChange={(e) => handleDateChange(e.target.value)}
+                        className={styles.dateInput}
+                    />
                 </div>
             </header>
 
@@ -294,7 +316,7 @@ export function ReceptionAttendancePage() {
                         <h2 id="capacity-heading" className={styles.panelTitle}>
                             Aforo del turno {selectedSlot}
                         </h2>
-                        <span className={`${styles.panelMeta} tabular`}>{todayDate}</span>
+                        <span className={`${styles.panelMeta} tabular`}>{selectedDate}</span>
                     </div>
 
                     {isLoading ? (
@@ -341,7 +363,7 @@ export function ReceptionAttendancePage() {
             <section className={styles.panel} aria-labelledby="today-attendances-heading">
                 <div className={styles.panelHeader}>
                     <h2 id="today-attendances-heading" className={styles.panelTitle}>
-                        Asistencias registradas hoy
+                        Asistencias registradas ({selectedDate})
                     </h2>
                     <span className={`${styles.panelMeta} tabular`}>{attendances.length} registros</span>
                 </div>

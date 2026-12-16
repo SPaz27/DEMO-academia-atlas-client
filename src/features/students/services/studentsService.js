@@ -20,3 +20,53 @@ export const fetchStudents = async ({ status = '' } = {}) => {
     });
     return response.data || [];
 };
+
+export const createStudent = async ({
+    full_name,
+    email,
+    password,
+    id_plan,
+    status = 'active',
+    due_date = ''
+}) => {
+    const payload = {
+        full_name: full_name.trim(),
+        email: email.trim(),
+        password,
+        id_plan: Number(id_plan),
+        status
+    };
+    if (due_date) {
+        payload.due_date = due_date;
+    }
+    const response = await apiRequest('/api/students', {
+        method: 'POST',
+        body: payload
+    });
+    return response.data;
+};
+
+export const updateStudent = async (id, { id_plan, status, due_date }) => {
+    const payload = {};
+    if (id_plan !== undefined && id_plan !== '') {
+        payload.id_plan = Number(id_plan);
+    }
+    if (status !== undefined && status !== '') {
+        payload.status = status;
+    }
+    if (due_date !== undefined && due_date !== '') {
+        payload.due_date = due_date;
+    }
+    const response = await apiRequest(`/api/students/${id}`, {
+        method: 'PUT',
+        body: payload
+    });
+    return response.data;
+};
+
+export const deleteStudent = async (id) => {
+    const response = await apiRequest(`/api/students/${id}`, {
+        method: 'DELETE'
+    });
+    return response;
+};

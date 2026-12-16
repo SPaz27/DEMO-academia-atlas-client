@@ -1,6 +1,7 @@
 // src/features/payments/pages/ReceptionPaymentsPage/ReceptionPaymentsPage.jsx
 
 import { useCallback, useEffect, useState } from 'react';
+import { useAuth } from '../../../../common/hooks/useAuth';
 import {
     PAYMENT_STATUS_META,
     buildWhatsAppReminderUrl,
@@ -15,11 +16,15 @@ import {
     ALLOWED_RECEIPT_MIME_TYPES,
     MAX_RECEIPT_SIZE_BYTES,
     createPayment,
-    fetchPayments
+    fetchPayments,
+    updatePaymentStatus
 } from '../../services/paymentsService';
 import styles from './ReceptionPaymentsPage.module.css';
 
 export function ReceptionPaymentsPage() {
+    const { user } = useAuth();
+    const isAdmin = user?.role === 'admin';
+
     const [students, setStudents] = useState([]);
     const [payments, setPayments] = useState([]);
     const [statusFilter, setStatusFilter] = useState('');
@@ -33,6 +38,7 @@ export function ReceptionPaymentsPage() {
 
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [updatingPaymentId, setUpdatingPaymentId] = useState(null);
     const [loadError, setLoadError] = useState('');
     const [feedback, setFeedback] = useState(null);
 
@@ -165,6 +171,31 @@ export function ReceptionPaymentsPage() {
             });
         } finally {
             setIsSubmitting(false);
+        }
+    };
+
+    const handleReviewStatus = async (paymentId, nextStatus) => {
+        setFeedback(null);
+        setUpdatingPaymentId(paymentId);
+        try {
+            await updatePaymentStatus(paymentId, nextStatus);
+            setFeedback({
+                tone: 'success',
+                title: nextStatus === 'paid' ? 'Pago aprobado' : 'Pago actualizado',
+                message:
+                    nextStatus === 'paid'
+                        ? 'El pago fue marcado como pagado y la vigencia del alumno se actualizó automáticamente.'
+                        : 'El estado del comprobante fue actualizado.'
+            });
+            await loadPayments({ status: statusFilter, id_student: studentFilter });
+        } catch (err) {
+            setFeedback({
+                tone: 'danger',
+                title: 'No se pudo actualizar el pago',
+                message: err.message || 'Ocurrió un error al cambiar el estado del pago.'
+            });
+        } finally {
+            setUpdatingPaymentId(null);
         }
     };
 
@@ -330,6 +361,7 @@ export function ReceptionPaymentsPage() {
                                     <th>Estado</th>
                                     <th>Comprobante</th>
                                     <th>Recordatorio</th>
+                                    {isAdmin && <th>Revisión</th>}
                                 </tr>
                             </thead>
                             <tbody>
@@ -387,6 +419,32 @@ export function ReceptionPaymentsPage() {
                                                     <span className={styles.mutedText}>Al día</span>
                                                 )}
                                             </td>
+                                            {isAdmin && (
+                                                <td>
+                                                    <div className={styles.reviewActions}>
+                                                        {payment.status !== 'paid' && (
+                                                            <Button
+                                                                variant="primary"
+                                                                size="sm"
+                                                                disabled={updatingPaymentId === payment.id}
+                                                                onClick={() => handleReviewStatus(payment.id, 'paid')}
+                                                            >
+                                                                Aprobar
+                                                            </Button>
+                                                        )}
+                                                        {payment.status !== 'rejected' && (
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="sm"
+                                                                disabled={updatingPaymentId === payment.id}
+                                                                onClick={() => handleReviewStatus(payment.id, 'rejected')}
+                                                            >
+                                                                Rechazar
+                                                            </Button>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                            )}
                                         </tr>
                                     );
                                 })}

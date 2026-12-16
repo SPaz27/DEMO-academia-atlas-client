@@ -51,3 +51,11 @@ export const createPayment = async ({ id_student, amount, status = 'pending', re
     });
     return response.data;
 };
+
+export const updatePaymentStatus = async (id, status) => {
+    const response = await apiRequest(`/api/payments/${id}/status`, {
+        method: 'PATCH',
+        body: { status }
+    });
+    return response.data;
+};

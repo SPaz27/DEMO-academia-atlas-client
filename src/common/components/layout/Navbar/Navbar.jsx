@@ -97,11 +97,23 @@ export function Navbar() {
                         )}
 
                         {role === 'admin' && (
-                            <li>
-                                <NavLink to="/panel" className={getNavLinkClass} onClick={closeMenu}>
-                                    Panel
-                                </NavLink>
-                            </li>
+                            <>
+                                <li>
+                                    <NavLink to="/panel" end className={getNavLinkClass} onClick={closeMenu}>
+                                        Panel
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to="/panel/planes" className={getNavLinkClass} onClick={closeMenu}>
+                                        Planes admin
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to="/panel/alumnos" className={getNavLinkClass} onClick={closeMenu}>
+                                        Alumnos
+                                    </NavLink>
+                                </li>
+                            </>
                         )}
                     </ul>
 

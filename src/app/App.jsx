@@ -8,7 +8,9 @@ import { LoginPage } from '../features/auth/pages/LoginPage/LoginPage';
 import { StudentPortalPage } from '../features/students/pages/StudentPortalPage/StudentPortalPage';
 import { ReceptionAttendancePage } from '../features/attendance/pages/ReceptionAttendancePage/ReceptionAttendancePage';
 import { ReceptionPaymentsPage } from '../features/payments/pages/ReceptionPaymentsPage/ReceptionPaymentsPage';
-import { AdminDashboardPlaceholderPage } from '../features/dashboard/pages/AdminDashboardPlaceholderPage/AdminDashboardPlaceholderPage';
+import { AdminDashboardPage } from '../features/dashboard/pages/AdminDashboardPage/AdminDashboardPage';
+import { AdminPlansPage } from '../features/plans/pages/AdminPlansPage/AdminPlansPage';
+import { AdminStudentsPage } from '../features/students/pages/AdminStudentsPage/AdminStudentsPage';
 import { NotFound } from '../features/NotFound/NotFound';
 import { AuthProvider } from './AuthContext';
 import { ProtectedRoute } from './ProtectedRoute';
@@ -52,7 +54,25 @@ export default function App() {
                     path="/panel"
                     element={(
                         <ProtectedRoute allowedRoles={['admin']}>
-                            <AdminDashboardPlaceholderPage />
+                            <AdminDashboardPage />
+                        </ProtectedRoute>
+                    )}
+                />
+
+                <Route
+                    path="/panel/planes"
+                    element={(
+                        <ProtectedRoute allowedRoles={['admin']}>
+                            <AdminPlansPage />
+                        </ProtectedRoute>
+                    )}
+                />
+
+                <Route
+                    path="/panel/alumnos"
+                    element={(
+                        <ProtectedRoute allowedRoles={['admin']}>
+                            <AdminStudentsPage />
                         </ProtectedRoute>
                     )}
                 />
